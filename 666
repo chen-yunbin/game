@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>龍貓 vs 包子 · $20 美食競標對決</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        display: ['"Fredoka"', '"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: {
+                            DEFAULT: '#FDFBF7',
+                            dark: '#F4EFE6',
+                            border: '#E5DEC9'
+                        },
+                        totoro: {
+                            light: '#EBF3EE',
+                            mid: '#87A994',
+                            DEFAULT: '#5A7D68',
+                            dark: '#3A5344',
+                        },
+                        baozi: {
+                            light: '#FFF2E6',
+                            mid: '#F6B17A',
+                            DEFAULT: '#E8834A',
+                            dark: '#B85926',
+                        }
+                    },
+                    animation: {
+                        'pop-in': 'popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
+                        'float': 'float 3.2s ease-in-out infinite',
+                        'wiggle': 'wiggle 0.5s ease-in-out',
+                        'fly-in': 'flyIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+                    },
+                    keyframes: {
+                        popIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.85) translateY(8px)' },
+                            '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-5px)' },
+                        },
+                        wiggle: {
+                            '0%, 100%': { transform: 'rotate(0deg)' },
+                            '25%': { transform: 'rotate(-4deg)' },
+                            '75%': { transform: 'rotate(4deg)' },
+                        },
+                        flyIn: {
+                            '0%': { opacity: '0', transform: 'scale(1.6) translateY(-20px)' },
+                            '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FDFBF7;
+            background-image: 
+                radial-gradient(#E6DEC8 1.2px, transparent 1.2px),
+                radial-gradient(#EFE9D8 1.2px, #FDFBF7 1.2px);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+            color: #463F3A;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+        /* 日系手繪紙卡質感 */
+        .paper-card {
+            background-color: #FFFFFF;
+            border: 2.5px solid #E5DEC9;
+            box-shadow: 0 6px 0 #E5DEC9, 0 12px 20px -5px rgba(70, 63, 58, 0.08);
+        }
+        .paper-card-totoro {
+            background-color: #FFFFFF;
+            border: 2.5px solid #87A994;
+            box-shadow: 0 5px 0 #87A994;
+        }
+        .paper-card-baozi {
+            background-color: #FFFFFF;
+            border: 2.5px solid #F6B17A;
+            box-shadow: 0 5px 0 #F6B17A;
+        }
+        /* 手繪立體按鈕 */
+        .btn-cute {
+            transition: all 0.12s ease;
+            box-shadow: 0 4px 0 rgba(70, 63, 58, 0.22);
+        }
+        .btn-cute:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 rgba(70, 63, 58, 0.22);
+        }
+        .btn-cute:disabled {
+            opacity: 0.42;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: translateY(2px);
+        }
+        /* 自訂滑桿樣式 */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 10px;
+            cursor: pointer;
+            background: #EAE3D2;
+            border-radius: 999px;
+            border: 1.5px solid #D5CCB6;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            height: 26px;
+            width: 26px;
+            border-radius: 50%;
+            background: #5A7D68;
+            border: 3px solid #FFFFFF;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.25);
+            cursor: pointer;
+            -webkit-appearance: none;
+            margin-top: -9.5px;
+        }
+        input[type=range].slider-baozi::-webkit-slider-thumb {
+            background: #E8834A;
+        }
+        /* 食材卡稀有度 */
+        .ing-legendary {
+            background: linear-gradient(180deg, #FFFDF5 0%, #FFF5D6 100%);
+            border-color: #F2B84B;
+            box-shadow: 0 6px 0 #E5A93C;
+        }
+        .ing-cursed {
+            background: linear-gradient(180deg, #FBF8FF 0%, #EFE6FA 100%);
+            border-color: #A78BFA;
+            box-shadow: 0 6px 0 #8B5CF6;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between pb-20">
+
+    <!-- ==================== 頂部標題與料理主題列 ==================== -->
+    <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b-2 border-cream-border px-3 py-2.5 shadow-xs">
+        <div class="max-w-2xl mx-auto space-y-2">
+            <!-- 第一行：標題與功能鈕 -->
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-1.5">
+                    <span class="text-xl">🍃</span>
+                    <h1 class="font-display font-black text-base sm:text-lg text-stone-800 tracking-tight">
+                        龍貓 <span class="text-stone-400 text-xs mx-0.5">vs</span> 包子 · <span class="text-amber-600">$20</span> 美食競標對決
+                    </h1>
+                    <span class="text-xl">🥟</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="toggleSound()" id="sound-btn" class="w-8 h-8 rounded-full bg-cream-dark border border-cream-border flex items-center justify-center text-sm hover:bg-stone-200 transition" title="音效開關">
+                        🔊
+                    </button>
+                    <button type="button" onclick="confirmResetGame()" class="px-2.5 py-1 rounded-full bg-cream-dark border border-cream-border text-xs font-bold text-stone-600 hover:bg-stone-200 transition">
+                        🔄 重開
+                    </button>
+                </div>
+            </div>
+
+            <!-- 第二行：6大料理主題手動切換 + 隨機抽按鈕 -->
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="theme-bar">
+                <!-- 由 JS 動態生成料理膠囊按鈕 -->
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 主遊戲舞台 ==================== -->
+    <main class="flex-1 w-full max-w-2xl mx-auto px-3 pt-3 space-y-3">
+
+        <!-- 遊戲進行中視圖 -->
+        <div id="game-stage" class="space-y-3">
+            
+            <!-- 回合與模式狀態標籤 -->
+            <div class="flex items-center justify-between px-1">
+                <span id="current-mode-pill" class="px-3 py-1 rounded-full bg-amber-100/90 border border-amber-300 text-amber-900 text-xs font-black">
+                    📦 模式：經典盲標 (Blind Auction)
+                </span>
+                <span class="px-3 py-1 rounded-full bg-white border border-cream-border text-stone-600 text-xs font-black shadow-2xs">
+                    第 <span id="round-counter" class="text-stone-900 text-sm">1</span> 輪 · 目標集滿 <span class="text-totoro font-black">5</span> 樣
+                </span>
+            </div>
+
+            <!-- 雙人角色對決卡片 (龍貓 vs 包子) -->
+            <div class="grid grid-cols-11 gap-2 items-center">
+                
+                <!-- 左側：龍貓 (灰綠色系) -->
+                <div id="p1-card" class="col-span-5 paper-card-totoro rounded-3xl p-2.5 sm:p-3 text-center relative transition-all">
+                    <!-- 手繪龍貓頭廚師 SVG -->
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 mx-auto -mt-1 mb-1 rounded-full bg-totoro-light border-2 border-totoro-mid flex items-center justify-center overflow-hidden shadow-inner">
+                        <svg viewBox="0 0 100 100" class="w-13 h-13">
+                            <!-- 廚師帽 -->
+                            <path d="M35 26 C30 16, 42 10, 50 14 C58 10, 70 16, 65 26 Z" fill="#FFFFFF" stroke="#463F3A" stroke-width="2.5"/>
+                            <rect x="37" y="24" width="26" height="6" rx="2" fill="#FFFFFF" stroke="#463F3A" stroke-width="2.5"/>
+                            <!-- 龍貓長耳朵 -->
+                            <path d="M32 35 L26 16 L40 31 Z" fill="#7D8C85" stroke="#463F3A" stroke-width="2.5" stroke-linejoin="round"/>
+                            <path d="M68 35 L74 16 L60 31 Z" fill="#7D8C85" stroke="#463F3A" stroke-width="2.5" stroke-linejoin="round"/>
+                            <!-- 龍貓圓滾臉龐 -->
+                            <ellipse cx="50" cy="62" rx="34" ry="30" fill="#7D8C85" stroke="#463F3A" stroke-width="2.5"/>
+                            <!-- 奶油色大肚肚/臉頰下緣 -->
+                            <ellipse cx="50" cy="73" rx="24" ry="17" fill="#F4EFE6"/>
+                            <!-- 胸前小灰紋 -->
+                            <path d="M40 68 L44 64 L48 68 M52 68 L56 64 L60 68" fill="none" stroke="#7D8C85" stroke-width="2.5" stroke-linecap="round"/>
+                            <!-- 呆萌大眼睛 -->
+                            <circle cx="36" cy="50" r="5.5" fill="#FFFFFF" stroke="#463F3A" stroke-width="2"/>
+                            <circle cx="37" cy="50" r="2.2" fill="#2D2926"/>
+                            <circle cx="64" cy="50" r="5.5" fill="#FFFFFF" stroke="#463F3A" stroke-width="2"/>
+                            <circle cx="63" cy="50" r="2.2" fill="#2D2926"/>
+                            <!-- 小鼻子與鬍鬚 -->
+                            <ellipse cx="50" cy="54" rx="3.5" ry="2" fill="#3D352E"/>
+                            <path d="M18 54 L28 56 M17 60 L28 60 M82 54 L72 56 M83 60 L72 60" stroke="#463F3A" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="font-black text-totoro-dark text-sm sm:text-base leading-tight">龍貓</div>
+                    <div class="text-xs font-bold text-stone-600 mt-0.5">
+                        預算：<span class="font-display font-black text-totoro text-sm sm:text-base">$<span id="p1-budget">20.0</span></span>
+                    </div>
+                    <div class="text-[11px] font-bold text-stone-500">
+                        已得標：<span id="p1-count" class="text-stone-800 font-black">0</span>/5
+                    </div>
+                    <div id="p1-bid-status" class="mt-1.5 py-0.5 px-2 rounded-full bg-totoro-light text-totoro-dark text-[11px] font-black truncate">
+                        等待出價...
+                    </div>
+                </div>
+
+                <!-- 中間 VS 徽章 -->
+                <div class="col-span-1 flex flex-col items-center justify-center">
+                    <span class="font-display font-black text-lg sm:text-xl text-amber-500 drop-shadow-xs italic">VS</span>
+                </div>
+
+                <!-- 右側：包子 (暖橘粉色系) -->
+                <div id="p2-card" class="col-span-5 paper-card-baozi rounded-3xl p-2.5 sm:p-3 text-center relative transition-all">
+                    <!-- 手繪包子頭廚師 SVG -->
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 mx-auto -mt-1 mb-1 rounded-full bg-baozi-light border-2 border-baozi-mid flex items-center justify-center overflow-hidden shadow-inner">
+                        <svg viewBox="0 0 100 100" class="w-13 h-13">
+                            <!-- 廚師帽 -->
+                            <path d="M36 24 C31 14, 42 8, 50 12 C58 8, 69 14, 64 24 Z" fill="#FFFFFF" stroke="#463F3A" stroke-width="2.5"/>
+                            <rect x="38" y="22" width="24" height="6" rx="2" fill="#FFFFFF" stroke="#463F3A" stroke-width="2.5"/>
+                            <!-- 白胖包子身體 -->
+                            <path d="M22 66 C22 42, 36 32, 50 32 C64 32, 78 42, 78 66 C78 82, 66 88, 50 88 C34 88, 22 82, 22 66 Z" fill="#FFF9F0" stroke="#463F3A" stroke-width="2.5"/>
+                            <!-- 包子頭頂可愛褶皺 -->
+                            <path d="M43 34 Q46 41 44 45 M50 32 Q50 40 50 45 M57 34 Q54 41 56 45" fill="none" stroke="#D8C3A5" stroke-width="2.2" stroke-linecap="round"/>
+                            <!-- 笑眯眯眼睛 -->
+                            <circle cx="38" cy="58" r="3.2" fill="#463F3A"/>
+                            <circle cx="62" cy="58" r="3.2" fill="#463F3A"/>
+                            <!-- 粉嫩腮紅 -->
+                            <ellipse cx="30" cy="64" rx="5" ry="3" fill="#F8A599" opacity="0.75"/>
+                            <ellipse cx="70" cy="64" rx="5" ry="3" fill="#F8A599" opacity="0.75"/>
+                            <!-- 療癒微笑嘴巴 -->
+                            <path d="M45 64 Q50 70 55 64" fill="none" stroke="#463F3A" stroke-width="2.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="font-black text-baozi-dark text-sm sm:text-base leading-tight">包子</div>
+                    <div class="text-xs font-bold text-stone-600 mt-0.5">
+                        預算：<span class="font-display font-black text-baozi text-sm sm:text-base">$<span id="p2-budget">20.0</span></span>
+                    </div>
+                    <div class="text-[11px] font-bold text-stone-500">
+                        已得標：<span id="p2-count" class="text-stone-800 font-black">0</span>/5
+                    </div>
+                    <div id="p2-bid-status" class="mt-1.5 py-0.5 px-2 rounded-full bg-baozi-light text-baozi-dark text-[11px] font-black truncate">
+                        等待出價...
+                    </div>
+                </div>
+            </div>
+
+            <!-- 中央拍賣舞台：當前競標食材卡 + 操作控制台 -->
+            <div id="auction-card-box" class="paper-card rounded-3xl p-4 sm:p-5 relative overflow-hidden transition-all">
+                <!-- 頂部標籤：當前競標食材 -->
+                <div class="flex items-center justify-between mb-2">
+                    <span class="px-3 py-0.5 rounded-full bg-amber-400 text-stone-900 text-xs font-black shadow-2xs">
+                        當前競標食材
+                    </span>
+                    <span id="ing-rarity-tag" class="px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-600 text-[11px] font-black">
+                        ⭐ 經典配料
+                    </span>
+                </div>
+
+                <!-- 食材展示區 -->
+                <div class="text-center py-2">
+                    <div id="ing-emoji" class="text-6xl sm:text-7xl inline-block animate-float drop-shadow-sm my-1">
+                        🍜
+                    </div>
+                    <h2 id="ing-name" class="text-xl sm:text-2xl font-black text-stone-800">
+                        炸腐竹
+                    </h2>
+                    <div class="flex items-center justify-center gap-1.5 mt-1 text-xs font-bold text-amber-600">
+                        <span>美味價值：</span>
+                        <span id="ing-stars" class="tracking-widest text-sm">⭐⭐⭐⭐☆</span>
+                        <span id="ing-mystery" class="text-stone-400">(神祕隱藏分)</span>
+                    </div>
+                    <p id="ing-desc" class="text-xs sm:text-sm text-stone-500 mt-1.5 max-w-md mx-auto">
+                        螺螄粉的美味靈魂！吸滿湯汁香脆可口
+                    </p>
+                </div>
+
+                <hr class="border-cream-border my-3">
+
+                <!-- ==================== 動態競標操作控制台 ==================== -->
+                
+                <!-- 1. 經典盲標 UI (Blind Auction) -->
+                <div id="panel-blind" class="space-y-3">
+                    <!-- 防偷看交接遮罩 -->
+                    <div id="blind-handoff-box" class="hidden py-5 text-center space-y-3 bg-cream-dark/70 rounded-2xl border-2 border-dashed border-cream-border p-4 animate-pop-in">
+                        <div id="handoff-avatar" class="text-4xl animate-bounce">🥟</div>
+                        <div>
+                            <h3 class="text-base sm:text-lg font-black text-stone-800">
+                                請把手機交給 <span id="handoff-target-name" class="text-baozi-dark underline">包子</span>！
+                            </h3>
+                            <p id="handoff-subtext" class="text-xs text-stone-500 mt-0.5">
+                                龍貓已經秘密鎖定出價囉，嚴禁偷看螢幕！
+                            </p>
+                        </div>
+                        <button type="button" id="handoff-reveal-btn" onclick="revealSecondBidder()" class="px-6 py-3 rounded-2xl bg-baozi text-white font-black text-sm btn-cute">
+                            我是包子，點我秘密出價 👀
+                        </button>
+                    </div>
+
+                    <!-- 出價控制面板 -->
+                    <div id="blind-controls-box" class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span id="blind-bidder-label" class="font-black text-sm text-totoro-dark flex items-center gap-1.5">
+                                🍃 輪到「龍貓」秘密出價
+                            </span>
+                            <span class="text-xs font-bold text-stone-500">
+                                上限 $<span id="blind-max-display">20.0</span>
+                            </span>
+                        </div>
+
+                        <!-- 滑桿 + 金額顯示框 -->
+                        <div class="flex items-center gap-3 bg-cream-dark/60 p-3 rounded-2xl border border-cream-border">
+                            <input type="range" id="blind-slider" min="0" max="20" step="0.5" value="0" oninput="onBlindSliderChange(this.value)" class="flex-1">
+                            <div class="bg-white border-2 border-stone-300 rounded-xl px-3 py-1.5 min-w-[82px] text-center shadow-2xs">
+                                <span class="font-display font-black text-xl text-stone-800">$<span id="blind-bid-val">0.0</span></span>
+                            </div>
+                        </div>
+
+                        <!-- 快捷增減按鈕 ($0 / -$0.5 / +$0.5 / +$1.0 / All-In) -->
+                        <div class="grid grid-cols-5 gap-1.5">
+                            <button type="button" onclick="setBlindBidExact(0)" class="py-2 rounded-xl bg-stone-100 hover:bg-stone-200 font-display font-bold text-xs text-stone-600 btn-cute">歸零</button>
+                            <button type="button" onclick="adjustBlindBid(-0.5)" class="py-2 rounded-xl bg-white border border-stone-300 font-display font-bold text-xs text-stone-700 btn-cute">-$0.5</button>
+                            <button type="button" onclick="adjustBlindBid(0.5)" class="py-2 rounded-xl bg-white border border-stone-300 font-display font-bold text-xs text-stone-700 btn-cute">+$0.5</button>
+                            <button type="button" onclick="adjustBlindBid(1.0)" class="py-2 rounded-xl bg-white border border-stone-300 font-display font-bold text-xs text-stone-700 btn-cute">+$1.0</button>
+                            <button type="button" onclick="setBlindBidAllIn()" class="py-2 rounded-xl bg-amber-100 border border-amber-300 font-display font-black text-xs text-amber-900 btn-cute">All-In</button>
+                        </div>
+
+                        <button type="button" id="blind-lock-btn" onclick="lockBlindBid()" class="w-full py-3.5 rounded-2xl bg-totoro text-white font-black text-base tracking-wide btn-cute">
+                            🔒 出價鎖定 (Lock Bid)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. 快速盲標 UI (Fast Simultaneous Blind) -->
+                <div id="panel-fast" class="hidden space-y-3">
+                    <div class="text-center text-xs font-bold text-stone-500">
+                        ⚡ 兩人面對面同時點選心目中的隱藏出價，雙方都鎖定後立刻開牌！
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <!-- 龍貓快速隱藏出價區 -->
+                        <div id="fast-p1-box" class="bg-totoro-light/60 border-2 border-totoro-mid rounded-2xl p-2.5 space-y-2 text-center">
+                            <div class="font-black text-totoro-dark text-xs">🍃 龍貓秘密點選</div>
+                            <div id="fast-p1-choices" class="grid grid-cols-2 gap-1.5">
+                                <!-- JS 生成 4 個秘密金額按鈕 -->
+                            </div>
+                            <div id="fast-p1-done" class="hidden py-4 font-black text-totoro-dark text-sm">
+                                ✅ 已秘密鎖定！
+                            </div>
+                        </div>
+
+                        <!-- 包子快速隱藏出價區 -->
+                        <div id="fast-p2-box" class="bg-baozi-light/60 border-2 border-baozi-mid rounded-2xl p-2.5 space-y-2 text-center">
+                            <div class="font-black text-baozi-dark text-xs">🥟 包子秘密點選</div>
+                            <div id="fast-p2-choices" class="grid grid-cols-2 gap-1.5">
+                                <!-- JS 生成 4 個秘密金額按鈕 -->
+                            </div>
+                            <div id="fast-p2-done" class="hidden py-4 font-black text-baozi-dark text-sm">
+                                ✅ 已秘密鎖定！
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. 加價競標 UI (Live English Auction) -->
+                <div id="panel-live" class="hidden space-y-3">
+                    <div class="flex items-center justify-between bg-amber-50 border-2 border-amber-200 rounded-2xl px-4 py-2.5">
+                        <div>
+                            <div class="text-[11px] font-bold text-amber-800">目前最高喊價</div>
+                            <div id="live-leader-label" class="text-xs sm:text-sm font-black text-stone-700">尚無人喊價 (底價 $0.0)</div>
+                        </div>
+                        <div class="font-display font-black text-2xl sm:text-3xl text-amber-600">
+                            $<span id="live-current-price">0.0</span>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <span id="live-turn-pill" class="inline-block px-4 py-1 rounded-full text-xs font-black bg-totoro-light text-totoro-dark">
+                            輪到 🍃 龍貓 喊價
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-4 gap-2">
+                        <button type="button" id="live-btn-half" onclick="liveAddBid(0.5)" class="py-3 rounded-xl bg-emerald-500 text-white font-display font-black text-sm btn-cute">+$0.5</button>
+                        <button type="button" id="live-btn-one" onclick="liveAddBid(1.0)" class="py-3 rounded-xl bg-emerald-600 text-white font-display font-black text-sm btn-cute">+$1.0</button>
+                        <button type="button" id="live-btn-allin" onclick="liveAllIn()" class="py-3 rounded-xl bg-amber-500 text-white font-display font-black text-xs sm:text-sm btn-cute">All-In</button>
+                        <button type="button" id="live-btn-pass" onclick="livePass()" class="py-3 rounded-xl bg-rose-500 text-white font-black text-xs sm:text-sm btn-cute">放棄 Pass</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 底部雙方廚房籃子 (5格食材槽) -->
+            <div class="grid grid-cols-2 gap-2.5">
+                <!-- 龍貓的廚房 -->
+                <div class="bg-totoro-light/75 border-2 border-totoro-mid/60 rounded-2xl p-2.5">
+                    <div class="flex items-center gap-1 text-xs font-black text-totoro-dark mb-1.5">
+                        <span>🍃</span>
+                        <span>龍貓的廚房</span>
+                    </div>
+                    <div id="p1-kitchen-slots" class="grid grid-cols-5 gap-1">
+                        <!-- JS 動態生成 5 格 -->
+                    </div>
+                </div>
+
+                <!-- 包子的廚房 -->
+                <div class="bg-baozi-light/75 border-2 border-baozi-mid/60 rounded-2xl p-2.5">
+                    <div class="flex items-center gap-1 text-xs font-black text-baozi-dark mb-1.5">
+                        <span>🥟</span>
+                        <span>包子的廚房</span>
+                    </div>
+                    <div id="p2-kitchen-slots" class="grid grid-cols-5 gap-1">
+                        <!-- JS 動態生成 5 格 -->
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ==================== 最終料理評分結算頒獎台 ==================== -->
+        <div id="result-stage" class="hidden space-y-4 animate-pop-in pb-4">
+            <!-- 頒獎台冠軍宣告 -->
+            <div class="paper-card rounded-3xl p-5 text-center bg-gradient-to-b from-amber-50 to-white border-amber-300 relative overflow-hidden">
+                <div class="inline-block px-3 py-1 rounded-full bg-amber-400 text-stone-900 text-xs font-black mb-2">
+                    🏆 最終料理評分頒獎台
+                </div>
+                <div id="result-crown" class="text-5xl my-1 animate-bounce">👑</div>
+                <h2 id="result-headline" class="text-2xl sm:text-3xl font-black text-stone-800">
+                    龍貓 榮獲米其林廚神！
+                </h2>
+                <p id="result-comment" class="text-xs sm:text-sm text-stone-600 mt-2 bg-cream-dark/80 rounded-2xl p-3 font-medium leading-relaxed">
+                    「這道料理的配料層次簡直無懈可擊，連隔壁棚的食神都忍不住拍手叫好！」
+                </p>
+            </div>
+
+            <!-- 雙方成品盤對比 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <!-- 龍貓成品盤 -->
+                <div class="paper-card-totoro rounded-3xl p-4 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between border-b border-stone-200 pb-2.5 mb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="text-2xl">🍃</span>
+                                <div>
+                                    <h3 id="res-p1-title" class="font-black text-totoro-dark text-base">龍貓的成品盤</h3>
+                                    <div class="text-[11px] font-bold text-stone-400">剩餘預算：$<span id="res-p1-money">0.0</span></div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-[10px] font-bold text-stone-400 block">總美味分</span>
+                                <span id="res-p1-score" class="font-display font-black text-2xl text-totoro">0</span>
+                            </div>
+                        </div>
+                        <ul id="res-p1-list" class="space-y-1.5 mb-3"></ul>
+                    </div>
+                    <div id="res-p1-combos" class="space-y-1 pt-2 border-t border-dashed border-stone-200"></div>
+                </div>
+
+                <!-- 包子成品盤 -->
+                <div class="paper-card-baozi rounded-3xl p-4 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between border-b border-stone-200 pb-2.5 mb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="text-2xl">🥟</span>
+                                <div>
+                                    <h3 id="res-p2-title" class="font-black text-baozi-dark text-base">包子的成品盤</h3>
+                                    <div class="text-[11px] font-bold text-stone-400">剩餘預算：$<span id="res-p2-money">0.0</span></div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-[10px] font-bold text-stone-400 block">總美味分</span>
+                                <span id="res-p2-score" class="font-display font-black text-2xl text-baozi">0</span>
+                            </div>
+                        </div>
+                        <ul id="res-p2-list" class="space-y-1.5 mb-3"></ul>
+                    </div>
+                    <div id="res-p2-combos" class="space-y-1 pt-2 border-t border-dashed border-stone-200"></div>
+                </div>
+            </div>
+
+            <!-- 結算操作按鈕 -->
+            <div class="grid grid-cols-2 gap-3">
+                <button type="button" onclick="copyShareResult()" class="py-3.5 rounded-2xl bg-white border-2 border-stone-300 text-stone-700 font-black text-sm btn-cute">
+                    📋 複製戰績分享
+                </button>
+                <button type="button" onclick="startNewMatch()" class="py-3.5 rounded-2xl bg-totoro text-white font-black text-sm btn-cute">
+                    🔄 再戰一局！
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ==================== 底部三種競標模式手動切換列 ==================== -->
+    <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t-2 border-cream-border px-3 py-2 shadow-lg">
+        <div class="max-w-2xl mx-auto grid grid-cols-3 gap-2">
+            <button type="button" onclick="switchGameMode('blind')" data-mode="blind" class="mode-tab py-2 px-2 rounded-2xl font-black text-xs sm:text-sm flex items-center justify-center gap-1 transition bg-amber-100 text-amber-900 border-2 border-amber-400">
+                <span>📦</span>
+                <span>經典盲標</span>
+            </button>
+            <button type="button" onclick="switchGameMode('fast')" data-mode="fast" class="mode-tab py-2 px-2 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1 transition bg-cream-dark text-stone-600 border-2 border-transparent hover:border-stone-300">
+                <span>⚡</span>
+                <span>快速盲標</span>
+            </button>
+            <button type="button" onclick="switchGameMode('live')" data-mode="live" class="mode-tab py-2 px-2 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1 transition bg-cream-dark text-stone-600 border-2 border-transparent hover:border-stone-300">
+                <span>📈</span>
+                <span>加價競標</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==================== 單輪開牌揭曉彈窗 ==================== -->
+    <div id="reveal-modal" class="hidden fixed inset-0 z-50 bg-stone-900/55 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="paper-card rounded-3xl max-w-sm w-full p-5 text-center space-y-4 animate-pop-in border-amber-300">
+            <div class="text-xs font-black tracking-widest text-amber-600 uppercase">🎉 本輪開牌揭曉</div>
+            
+            <div class="grid grid-cols-2 gap-2.5 bg-cream-dark/80 p-3 rounded-2xl border border-cream-border">
+                <div>
+                    <div class="text-xs font-black text-totoro-dark">🍃 龍貓出價</div>
+                    <div class="font-display font-black text-2xl text-stone-800 mt-0.5">$<span id="rev-p1-bid">0.0</span></div>
+                </div>
+                <div class="border-l border-cream-border">
+                    <div class="text-xs font-black text-baozi-dark">🥟 包子出價</div>
+                    <div class="font-display font-black text-2xl text-stone-800 mt-0.5">$<span id="rev-p2-bid">0.0</span></div>
+                </div>
+            </div>
+
+            <div class="py-1">
+                <div id="rev-winner-icon" class="text-5xl mb-1.5">🍃</div>
+                <h3 id="rev-winner-title" class="text-xl font-black text-stone-800">龍貓 得標！</h3>
+                <p id="rev-winner-desc" class="text-xs text-stone-500 mt-1">
+                    成功搶下「炸腐竹」，扣除 $4.5
+                </p>
+            </div>
+
+            <button type="button" id="rev-next-btn" onclick="proceedNextRound()" class="w-full py-3.5 rounded-2xl bg-stone-800 text-white font-black text-sm btn-cute">
+                飛入廚房，下一輪 ➡️
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== 自訂確認重開彈窗 ==================== -->
+    <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="paper-card rounded-3xl max-w-xs w-full p-5 text-center space-y-4 animate-pop-in">
+            <div class="text-4xl">🍳</div>
+            <h3 class="font-black text-stone-800 text-base">要重新開始新對決嗎？</h3>
+            <p class="text-xs text-stone-500">雙方預算將重置為 $20.0，並重新洗牌食材庫。</p>
+            <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="closeConfirmModal()" class="py-2.5 rounded-xl bg-stone-100 text-stone-600 font-bold text-xs">取消</button>
+                <button type="button" onclick="executeResetGame()" class="py-2.5 rounded-xl bg-totoro text-white font-bold text-xs">確定重開</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 輕量提示氣泡 (Toast) -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 -translate-y-2">
+        <div id="toast-text" class="bg-stone-800/95 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg">
+            提示訊息
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. Web Audio API 療癒音效合成器
+        // ==========================================
+        let soundOn = true;
+        let audioCtx = null;
+
+        function playTone(freq, type = 'sine', duration = 0.1, vol = 0.12, delay = 0) {
+            if (!soundOn) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+                gain.gain.setValueAtTime(vol, audioCtx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(audioCtx.currentTime + delay);
+                osc.stop(audioCtx.currentTime + delay + duration);
+            } catch (e) {}
+        }
+
+        const SFX = {
+            tap: () => playTone(540, 'sine', 0.07, 0.1),
+            lock: () => {
+                playTone(660, 'triangle', 0.09, 0.14, 0);
+                playTone(880, 'triangle', 0.14, 0.14, 0.07);
+            },
+            win: () => {
+                playTone(523.25, 'triangle', 0.12, 0.15, 0);
+                playTone(659.25, 'triangle', 0.12, 0.15, 0.09);
+                playTone(783.99, 'triangle', 0.12, 0.15, 0.18);
+                playTone(1046.5, 'triangle', 0.3, 0.18, 0.27);
+            },
+            cursed: () => {
+                playTone(280, 'sawtooth', 0.18, 0.1, 0);
+                playTone(195, 'sawtooth', 0.3, 0.1, 0.14);
+            }
+        };
+
+        function toggleSound() {
+            soundOn = !soundOn;
+            document.getElementById('sound-btn').textContent = soundOn ? '🔊' : '🔇';
+            if (soundOn) SFX.tap();
+        }
+
+        // ==========================================
+        // 2. 6 大料理主題資料庫 (含 14 種專屬食材 + 隱藏 Combo)
+        // ==========================================
+        const THEMES = {
+            luosifen: {
+                id: 'luosifen',
+                label: '螺螄粉',
+                fullName: '柳州靈魂螺螄粉',
+                icon: '🍜',
+                ingredients: [
+                    { id: 'ls_tofu', name: '炸腐竹', emoji: '🟨', score: 18, stars: 4, rarity: 'legendary', desc: '螺螄粉的美味靈魂！吸滿湯汁香脆可口' },
+                    { id: 'ls_egg', name: '比臉大酥脆炸蛋', emoji: '🍳', score: 24, stars: 5, rarity: 'legendary', desc: '蜂窩狀孔洞吸飽紅油螺螄湯，一口爆汁！' },
+                    { id: 'ls_bamboo', name: '靈魂發酵酸筍', emoji: '🎋', score: 20, stars: 5, rarity: 'legendary', desc: '聞起來臭、吃起來香！沒有酸筍就失去靈魂' },
+                    { id: 'ls_duckfoot', name: '虎皮醬滷鴨掌', emoji: '🦶', score: 19, stars: 4, rarity: 'normal', desc: '一抿就脫骨，膠質滿滿超入味' },
+                    { id: 'ls_beef', name: '麻辣滷牛肚', emoji: '🥩', score: 17, stars: 4, rarity: 'normal', desc: '彈牙有嚼勁，豪華升級版必搶配料' },
+                    { id: 'ls_peanut', name: '香脆油炸花生米', emoji: '🥜', score: 14, stars: 3, rarity: 'normal', desc: '泡湯依然酥脆，香氣四溢' },
+                    { id: 'ls_beans', name: '開胃酸豆角蘿蔔乾', emoji: '🥒', score: 14, stars: 3, rarity: 'normal', desc: '酸爽解膩，讓人一口接一口停不下來' },
+                    { id: 'ls_woodear', name: '爽脆黑木耳絲', emoji: '🍄‍🟫', score: 13, stars: 3, rarity: 'normal', desc: '咯吱咯吱的脆爽口感，豐富整碗層次' },
+                    { id: 'ls_chili', name: '秘製紅油辣椒包', emoji: '🌶️', score: 15, stars: 3, rarity: 'normal', desc: '紅通通辣油淋下去，食慾瞬間大開' },
+                    { id: 'ls_veggie', name: '鮮嫩油麥菜', emoji: '🥬', score: 11, stars: 2, rarity: 'normal', desc: '在重口味紅油中帶來一絲清新綠意' },
+                    { id: 'ls_strawberry', name: '香甜草莓果醬', emoji: '🍓', score: -12, stars: 1, rarity: 'cursed', desc: '暗黑地雷！酸筍臭味混合草莓甜膩，鄰居以為在煉蠱' },
+                    { id: 'ls_chocolate', name: '融化黑巧克力塊', emoji: '🍫', score: -13, stars: 1, rarity: 'cursed', desc: '暗黑地雷！可可與螺螄湯交融成泥沼般的神秘味道' },
+                    { id: 'ls_durian', name: '新鮮榴槤果肉', emoji: '🦨', score: -15, stars: 1, rarity: 'cursed', desc: '生化武器警告！臭上加臭核爆級災難！' },
+                    { id: 'ls_mush', name: '煮爛糊掉的米粉', emoji: '〰️', score: 4, stars: 1, rarity: 'normal', desc: '煮太久失去 Q 彈嚼勁，變成一碗米粉糊' }
+                ],
+                combos: [
+                    { ids: ['ls_bamboo', 'ls_tofu', 'ls_egg'], name: '👑 靈魂鐵三角 (酸筍+腐竹+炸蛋)', bonus: 20 },
+                    { ids: ['ls_duckfoot', 'ls_beef'], name: '🍖 豪華滷味雙拼大賞', bonus: 12 },
+                    { ids: ['ls_bamboo', 'ls_durian'], name: '☢️ 生化臭味核爆懲罰', bonus: -12 }
+                ]
+            },
+            pizza: {
+                id: 'pizza',
+                label: '披薩',
+                fullName: '義式手工窑烤披薩',
+                icon: '🍕',
+                ingredients: [
+                    { id: 'pz_truffle', name: '黑松露鵝肝醬', emoji: '🍄', score: 25, stars: 5, rarity: 'legendary', desc: '奢華香氣直衝腦門，義式主廚夢幻逸品' },
+                    { id: 'pz_cheese', name: '雙倍莫札瑞拉起司', emoji: '🧀', score: 21, stars: 5, rarity: 'legendary', desc: '牽絲一公尺的靈魂起司，沒它不能叫披薩' },
+                    { id: 'pz_seafood', name: '炙燒干貝鮮蝦', emoji: '🦐', score: 20, stars: 4, rarity: 'legendary', desc: '海味大爆發，每一口都是滿滿鮮甜' },
+                    { id: 'pz_pepperoni', name: '煙燻義式臘腸', emoji: '🥓', score: 17, stars: 4, rarity: 'normal', desc: '烤到邊緣微焦出油，鹹香酥脆超經典' },
+                    { id: 'pz_tomato', name: '維蘇威火山番茄醬', emoji: '🍅', score: 14, stars: 3, rarity: 'normal', desc: '酸甜濃郁紅醬基底，穩紮穩打的美味' },
+                    { id: 'pz_basil', name: '新鮮羅勒葉', emoji: '🌿', score: 13, stars: 3, rarity: 'normal', desc: '瑪格麗特的清香靈魂，解膩又高級' },
+                    { id: 'pz_bacon', name: '厚切楓糖培根', emoji: '🥩', score: 16, stars: 3, rarity: 'normal', desc: '肉食主義者最愛，油脂香氣十足' },
+                    { id: 'pz_mushroom', name: '奶油炒野菇', emoji: '🍄‍🟫', score: 14, stars: 3, rarity: 'normal', desc: '多汁滑順，與起司是天生一對' },
+                    { id: 'pz_pineapple', name: '夏威夷鳳梨塊', emoji: '🍍', score: 11, stars: 2, rarity: 'normal', desc: '義大利人正在提刀趕來，但吃起來其實很爽口？' },
+                    { id: 'pz_corn', name: '罐頭甜玉米粒', emoji: '🌽', score: 10, stars: 2, rarity: 'normal', desc: '台灣夜市平價披薩的標準配備' },
+                    { id: 'pz_3color', name: '冷凍三色豆', emoji: '🥕', score: -13, stars: 1, rarity: 'cursed', desc: '暗黑地雷！便當店最絕望配菜竟然出現在披薩上' },
+                    { id: 'pz_cilantro', name: '整把生香菜', emoji: '🌱', score: -10, stars: 1, rarity: 'cursed', desc: '暗黑地雷！烤熱後的香菜散發神秘肥皂水香氣' },
+                    { id: 'pz_boba', name: '黑糖波霸珍珠', emoji: '🧋', score: -8, stars: 1, rarity: 'cursed', desc: '台灣獵奇限定，口感 Q 到下巴脫臼' },
+                    { id: 'pz_crust', name: '乾巴巴邊角餅皮', emoji: '🥖', score: 4, stars: 1, rarity: 'normal', desc: '幾乎沒有料的純麵粉邊邊，吃起來超口渴' }
+                ],
+                combos: [
+                    { ids: ['pz_cheese', 'pz_tomato', 'pz_basil'], name: '🇮🇹 正宗瑪格麗特大滿貫', bonus: 18 },
+                    { ids: ['pz_pineapple', 'pz_bacon'], name: '🏝️ 經典夏威夷派對組合', bonus: 11 },
+                    { ids: ['pz_3color', 'pz_cilantro'], name: '💀 義大利人集體崩潰獎', bonus: -12 }
+                ]
+            },
+            burger: {
+                id: 'burger',
+                label: '漢堡',
+                fullName: '美式巨無霸手工漢堡',
+                icon: '🍔',
+                ingredients: [
+                    { id: 'bg_wagyu', name: 'A5和牛厚切漢堡排', emoji: '🥩', score: 25, stars: 5, rarity: 'legendary', desc: '一口咬下肉汁噴發，漢堡界的絕對王者' },
+                    { id: 'bg_cheddar', name: '瀑布流心切達起司', emoji: '🧀', score: 20, stars: 5, rarity: 'legendary', desc: '融化在肉排上的金黃起司，罪惡感滿分' },
+                    { id: 'bg_bacon', name: '焦糖脆培根', emoji: '🥓', score: 17, stars: 4, rarity: 'normal', desc: '鹹甜酥脆，增添絕佳卡滋口感' },
+                    { id: 'bg_egg', name: '半熟太陽煎蛋', emoji: '🍳', score: 16, stars: 4, rarity: 'normal', desc: '戳破蛋黃流進麵包裡，幸福感爆棚' },
+                    { id: 'bg_peanut', name: '顆粒花生醬', emoji: '🥜', score: 17, stars: 4, rarity: 'normal', desc: '鹹甜交織的邪惡醬料，熱量炸彈！' },
+                    { id: 'bg_avocado', name: '新鮮酪梨切片', emoji: '🥑', score: 15, stars: 3, rarity: 'normal', desc: '加州風情健康滑順，高級感瞬間提升' },
+                    { id: 'bg_onion', name: '酥炸金黃洋蔥圈', emoji: '🧅', score: 14, stars: 3, rarity: 'normal', desc: '夾進漢堡增加酥脆度，美式經典吃法' },
+                    { id: 'bg_fries', name: '現炸粗薯條', emoji: '🍟', score: 14, stars: 3, rarity: 'normal', desc: '直接塞進漢堡裡面一起咬，雙倍澱粉快樂' },
+                    { id: 'bg_lettuce', name: '清脆蘿蔓生菜', emoji: '🥬', score: 11, stars: 2, rarity: 'normal', desc: '平衡油膩感的重要角色，咔滋咔滋' },
+                    { id: 'bg_pickle', name: '美式酸黃瓜片', emoji: '🥒', score: 10, stars: 2, rarity: 'normal', desc: '解膩神器，但挑食的人會偷偷挑掉' },
+                    { id: 'bg_mint', name: '薄荷巧克力醬', emoji: '🍫', score: -13, stars: 1, rarity: 'cursed', desc: '暗黑地雷！吃漢堡像在吃牙膏，味覺徹底混亂' },
+                    { id: 'bg_century', name: '整顆爆漿皮蛋', emoji: '🥚', score: -11, stars: 1, rarity: 'cursed', desc: '暗黑台美混血，阿摩尼亞味直衝天靈蓋' },
+                    { id: 'bg_ghost', name: '死神魔鬼辣椒醬', emoji: '🌶️', score: -9, stars: 1, rarity: 'cursed', desc: '辣到噴火失去味覺，隔天早上會後悔' },
+                    { id: 'bg_soggy', name: '泡水軟爛麵包皮', emoji: '🍞', score: 3, stars: 1, rarity: 'normal', desc: '還沒拿起來就已經解體的悲劇麵包' }
+                ],
+                combos: [
+                    { ids: ['bg_wagyu', 'bg_cheddar', 'bg_bacon'], name: '👑 美式經典培根起司牛堡', bonus: 18 },
+                    { ids: ['bg_peanut', 'bg_bacon'], name: '🥜 貓王最愛花生培根暴擊', bonus: 14 }
+                ]
+            },
+            shavedice: {
+                id: 'shavedice',
+                label: '剉冰',
+                fullName: '台式豪華消暑剉冰',
+                icon: '🍧',
+                ingredients: [
+                    { id: 'si_mango', name: '愛文芒果大塊切', emoji: '🥭', score: 25, stars: 5, rarity: 'legendary', desc: '台灣夏季之光！香甜多汁無可匹敵' },
+                    { id: 'si_condense', name: '邪惡全脂煉乳', emoji: '🥛', score: 21, stars: 5, rarity: 'legendary', desc: '沒有淋煉乳的剉冰就像沒有靈魂的冰塊' },
+                    { id: 'si_pudding', name: '整顆統一布丁', emoji: '🍮', score: 20, stars: 4, rarity: 'legendary', desc: '豪邁蓋在冰山頂端，視覺與味覺雙重享受' },
+                    { id: 'si_strawberry', name: '大湖新鮮草莓', emoji: '🍓', score: 19, stars: 4, rarity: 'normal', desc: '酸甜戀愛滋味，少女心大噴發' },
+                    { id: 'si_taro', name: '九份手工芋圓地瓜圓', emoji: '🟣', score: 17, stars: 4, rarity: 'normal', desc: 'Q 彈有嚼勁，越嚼越香的古早味' },
+                    { id: 'si_boba', name: '黑糖蜜珍珠', emoji: '⚫', score: 15, stars: 3, rarity: 'normal', desc: '冰鎮過後更有嚼勁，黑糖香氣撲鼻' },
+                    { id: 'si_redbean', name: '萬丹蜜紅豆', emoji: '🫘', score: 14, stars: 3, rarity: 'normal', desc: '綿密鬆軟不死甜，傳統冰店必點' },
+                    { id: 'si_grassjelly', name: '嫩仙草凍', emoji: '⬛', score: 13, stars: 3, rarity: 'normal', desc: '滑溜退火，夏天吃最消暑' },
+                    { id: 'si_mochi', name: '日式白玉湯圓', emoji: '⚪', score: 14, stars: 3, rarity: 'normal', desc: '軟糯 Q 彈，搭配煉乳簡直絕配' },
+                    { id: 'si_pineapple', name: '古早味蜜鳳梨', emoji: '🍍', score: 12, stars: 2, rarity: 'normal', desc: '熬煮過的蔗糖鳳梨醬，清甜解渴' },
+                    { id: 'si_soysauce', name: '陳年壺底醬油膏', emoji: '🍾', score: -14, stars: 1, rarity: 'cursed', desc: '暗黑地雷！把醬油膏當黑糖漿淋下去，鹹甜到懷疑人生' },
+                    { id: 'si_garlic', name: '生蒜泥一大匙', emoji: '🧄', score: -15, stars: 1, rarity: 'cursed', desc: '暗黑地雷！冰涼蒜泥直擊喉嚨，吃完沒人敢靠近' },
+                    { id: 'si_cilantro', name: '香菜花生捲配料', emoji: '🌿', score: -8, stars: 1, rarity: 'cursed', desc: '整碗剉冰都是生菜味，讓人眉頭深鎖' },
+                    { id: 'si_water', name: '融化的白開水', emoji: '💧', score: 3, stars: 1, rarity: 'normal', desc: '老闆手滑冰融化了一半，喝起來超淡' }
+                ],
+                combos: [
+                    { ids: ['si_mango', 'si_condense', 'si_pudding'], name: '🇹🇼 台灣觀光局推薦芒果布丁冰', bonus: 20 },
+                    { ids: ['si_taro', 'si_redbean', 'si_grassjelly'], name: '🏮 古早味八寶冰傳奇', bonus: 14 },
+                    { ids: ['si_soysauce', 'si_garlic'], name: '☠️ 蒜蓉醬油冰地獄懲罰', bonus: -12 }
+                ]
+            },
+            pasta: {
+                id: 'pasta',
+                label: '義大利麵',
+                fullName: '主廚手作義大利麵',
+                icon: '🍝',
+                ingredients: [
+                    { id: 'pa_uni', name: '頂級馬糞海膽', emoji: '🟠', score: 25, stars: 5, rarity: 'legendary', desc: '濃郁海洋奶油香氣裹滿每一根麵條' },
+                    { id: 'pa_scallop', name: '北海道生食級大干貝', emoji: '🐚', score: 24, stars: 5, rarity: 'legendary', desc: '表面煎至金黃焦香，裡面鮮嫩多汁' },
+                    { id: 'pa_parmesan', name: '現刨帕瑪森起司山', emoji: '🧀', score: 19, stars: 4, rarity: 'legendary', desc: '「說停才停！」起司多到看不見麵條' },
+                    { id: 'pa_clam', name: '白酒爆炒大蛤蜊', emoji: '🦪', score: 18, stars: 4, rarity: 'normal', desc: '鮮甜蛤蜊湯汁精華全被麵條吸收' },
+                    { id: 'pa_meatball', name: '義式手打牛肉丸', emoji: '🧆', score: 17, stars: 4, rarity: 'normal', desc: '《小姐與流氓》同款浪漫肉丸！' },
+                    { id: 'pa_egg', name: '生食級蘭王蛋黃', emoji: '🥚', score: 16, stars: 3, rarity: 'normal', desc: '拌入熱麵形成金黃絲滑醬汁' },
+                    { id: 'pa_bacon', name: '厚切煙燻培根', emoji: '🥓', score: 15, stars: 3, rarity: 'normal', desc: '培根蛋黃麵不可或缺的鹹香靈魂' },
+                    { id: 'pa_shrimp', name: '蒜香橄欖油鮮蝦', emoji: '🦐', score: 16, stars: 3, rarity: 'normal', desc: '清炒義大利麵的王道配料' },
+                    { id: 'pa_pesto', name: '熱那亞松子青醬', emoji: '🌿', score: 15, stars: 3, rarity: 'normal', desc: '羅勒與堅果的香氣交響曲' },
+                    { id: 'pa_broccoli', name: '水煮綠花椰菜', emoji: '🥦', score: 10, stars: 2, rarity: 'normal', desc: '營養均衡，稍微吸收了一點醬汁' },
+                    { id: 'pa_broken', name: '折成兩半的斷麵條', emoji: '🥢', score: -11, stars: 1, rarity: 'cursed', desc: '暗黑地雷！在義大利這是重罪，麵條失去捲起來的靈魂' },
+                    { id: 'pa_stinky', name: '深坑麻辣臭豆腐', emoji: '💩', score: -14, stars: 1, rarity: 'cursed', desc: '東西方文化劇烈衝突，整盤麵散發神奇氣味' },
+                    { id: 'pa_ketchup', name: '廉價番茄醬包', emoji: '🥫', score: -9, stars: 1, rarity: 'cursed', desc: '義式主廚看到直接原地昏倒' },
+                    { id: 'pa_garlic', name: '金黃香蒜片', emoji: '🧄', score: 12, stars: 2, rarity: 'normal', desc: '清炒橄欖油的靈魂伴侶，香氣十足' }
+                ],
+                combos: [
+                    { ids: ['pa_bacon', 'pa_egg', 'pa_parmesan'], name: '🇮🇹 正統羅馬培根蛋黃麵', bonus: 18 },
+                    { ids: ['pa_uni', 'pa_scallop'], name: '🌊 奢華海膽干貝痛風宴', bonus: 15 }
+                ]
+            },
+            onigiri: {
+                id: 'onigiri',
+                label: '飯糰',
+                fullName: '日式職人手作飯糰',
+                icon: '🍙',
+                ingredients: [
+                    { id: 'on_salmon', name: '北海道炙燒鮭魚卵', emoji: '🟠', score: 25, stars: 5, rarity: 'legendary', desc: '晶瑩剔透在嘴裡爆開，奢華海味滿點' },
+                    { id: 'on_unagi', name: '蒲燒厚切鰻魚', emoji: '🐍', score: 24, stars: 5, rarity: 'legendary', desc: '甜鹹醬汁滲入越光米飯，高級料亭等級' },
+                    { id: 'on_mentaiko', name: '博多辣味明太子', emoji: '🌶️', score: 19, stars: 4, rarity: 'legendary', desc: '微辣鹹香超下飯，配白飯可以吃三顆' },
+                    { id: 'on_nori', name: '瀨戶內海脆海苔', emoji: '⬛', score: 18, stars: 4, rarity: 'normal', desc: '咬下去發出清脆卡滋聲，沒有海苔怎麼包飯糰' },
+                    { id: 'on_tuna', name: '鮪魚美乃滋沙拉', emoji: '🐟', score: 16, stars: 3, rarity: 'normal', desc: '超商銷售冠軍！大人小孩都無法抗拒' },
+                    { id: 'on_karaage', name: '日式多汁唐揚炸雞', emoji: '🍗', score: 17, stars: 4, rarity: 'normal', desc: '包進飯糰裡飽足感滿分，便當王牌' },
+                    { id: 'on_spam', name: '香煎厚切午餐肉', emoji: '🥓', score: 16, stars: 3, rarity: 'normal', desc: '沖繩風味飯糰靈魂，鹹香超滿足' },
+                    { id: 'on_egg', name: '厚燒玉子燒', emoji: '🟨', score: 15, stars: 3, rarity: 'normal', desc: '蓬鬆微甜的日式煎蛋，溫柔的好味道' },
+                    { id: 'on_ume', name: '紀州傳統酸梅乾', emoji: '🔴', score: 13, stars: 3, rarity: 'normal', desc: '《神隱少女》白龍給千尋吃的同款經典' },
+                    { id: 'on_sesame', name: '香烤白芝麻香鬆', emoji: '🌾', score: 11, stars: 2, rarity: 'normal', desc: '簡單卻能把米飯甜味提升到極致' },
+                    { id: 'on_wasabi', name: '整坨綠色山葵醬', emoji: '🟢', score: -14, stars: 1, rarity: 'cursed', desc: '暗黑地雷！一口咬下直接嗆到眼淚噴出來' },
+                    { id: 'on_natto', name: '牽絲發酵納豆', emoji: '🫘', score: -10, stars: 1, rarity: 'cursed', desc: '黏糊糊又臭香臭香，手滑還會黏滿整手' },
+                    { id: 'on_coriander', name: '生香菜碎末', emoji: '🌿', score: -9, stars: 1, rarity: 'cursed', desc: '把日式飯糰硬生生變成台灣潤餅口味' },
+                    { id: 'on_plain', name: '冷掉的隔夜白飯', emoji: '🍚', score: 4, stars: 1, rarity: 'normal', desc: '又硬又乾，沒有配料只能默默吞下去' }
+                ],
+                combos: [
+                    { ids: ['on_spam', 'on_egg', 'on_nori'], name: '🌺 沖繩ポーク玉子飯糰王', bonus: 18 },
+                    { ids: ['on_ume', 'on_nori'], name: '🐉 神隱少女千尋的元氣飯糰', bonus: 13 }
+                ]
+            }
+        };
+
+        // ==========================================
+        // 3. 遊戲核心狀態 (Game State)
+        // ==========================================
+        const state = {
+            mode: 'blind',          // 'blind' | 'fast' | 'live'
+            themeId: 'luosifen',    // 預設螺螄粉
+            round: 1,
+            targetCount: 5,
+            p1: { name: '龍貓', emoji: '🍃', budget: 20.0, items: [] },
+            p2: { name: '包子', emoji: '🥟', budget: 20.0, items: [] },
+            deck: [],
+            currentIng: null,
+
+            // 經典盲標狀態
+            blindStep: 1,           // 1: 第一位出價, 2: 第二位出價
+            blindFirstPlayer: 1,    // 1 或 2
+            blindSliderVal: 0,
+            p1LockedBid: null,
+            p2LockedBid: null,
+
+            // 快速盲標狀態
+            fastP1Bid: null,
+            fastP2Bid: null,
+
+            // 加價競標狀態
+            livePrice: 0,
+            liveLeader: null,       // 1 | 2 | null
+            liveTurn: 1
+        };
+
+        // ==========================================
+        // 4. 初始化主題欄與開局
+        // ==========================================
+        function renderThemeBar() {
+            const bar = document.getElementById('theme-bar');
+            bar.innerHTML = '';
+
+            // 6 大料理主題按鈕
+            Object.values(THEMES).forEach(t => {
+                const isActive = t.id === state.themeId;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => selectTheme(t.id);
+                btn.className = `shrink-0 px-3 py-1 rounded-full text-xs font-black flex items-center gap-1 transition border-2 ${
+                    isActive 
+                    ? 'bg-white border-amber-400 text-stone-900 shadow-xs scale-105' 
+                    : 'bg-cream-dark/80 border-transparent text-stone-600 hover:bg-white'
+                }`;
+                btn.innerHTML = `<span>${t.icon}</span><span>${t.label}</span>`;
+                bar.appendChild(btn);
+            });
+
+            // 隨機抽料理按鈕
+            const randBtn = document.createElement('button');
+            randBtn.type = 'button';
+            randBtn.onclick = randomizeTheme;
+            randBtn.className = 'shrink-0 px-3 py-1 rounded-full text-xs font-black flex items-center gap-1 bg-amber-400 text-stone-900 border-2 border-amber-500 shadow-2xs active:scale-95 transition ml-auto';
+            randBtn.innerHTML = `<span>🎲</span><span>隨機抽料理</span>`;
+            bar.appendChild(randBtn);
+        }
+
+        function selectTheme(themeId) {
+            SFX.tap();
+            state.themeId = themeId;
+            renderThemeBar();
+            startNewMatch();
+            showToast(`切換料理主題：${THEMES[themeId].icon} ${THEMES[themeId].fullName}`);
+        }
+
+        function randomizeTheme() {
+            const keys = Object.keys(THEMES);
+            const otherKeys = keys.filter(k => k !== state.themeId);
+            const chosen = otherKeys[Math.floor(Math.random() * otherKeys.length)];
+            selectTheme(chosen);
+        }
+
+        function switchGameMode(mode) {
+            if (state.mode === mode) return;
+            SFX.tap();
+            state.mode = mode;
+
+            // 更新底部切換列樣式
+            document.querySelectorAll('.mode-tab').forEach(tab => {
+                if (tab.dataset.mode === mode) {
+                    tab.className = 'mode-tab py-2 px-2 rounded-2xl font-black text-xs sm:text-sm flex items-center justify-center gap-1 transition bg-amber-100 text-amber-900 border-2 border-amber-400';
+                } else {
+                    tab.className = 'mode-tab py-2 px-2 rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-1 transition bg-cream-dark text-stone-600 border-2 border-transparent hover:border-stone-300';
+                }
+            });
+
+            const modeTitles = {
+                blind: '📦 模式：經典盲標 (Blind Auction)',
+                fast: '⚡ 模式：快速盲標 (Fast Simultaneous)',
+                live: '📈 模式：加價競標 (Live Bidding)'
+            };
+            document.getElementById('current-mode-pill').textContent = modeTitles[mode];
+
+            // 若在結算畫面則自動開新局；若在進行中則重置本輪競標
+            if (!document.getElementById('result-stage').classList.contains('hidden')) {
+                startNewMatch();
+            } else {
+                setupCurrentRoundModeUI();
+                showToast(`已切換為「${modeTitles[mode].replace('📦 模式：', '').replace('⚡ 模式：', '').replace('📈 模式：', '')}」`);
+            }
+        }
+
+        function startNewMatch() {
+            const theme = THEMES[state.themeId];
+            state.round = 1;
+            state.p1 = { name: '龍貓', emoji: '🍃', budget: 20.0, items: [] };
+            state.p2 = { name: '包子', emoji: '🥟', budget: 20.0, items: [] };
+            state.deck = [...theme.ingredients].sort(() => Math.random() - 0.5);
+
+            document.getElementById('result-stage').classList.add('hidden');
+            document.getElementById('game-stage').classList.remove('hidden');
+
+            updateScoreboards();
+            loadNextIngredient();
+        }
+
+        // ==========================================
+        // 5. 更新雙人資產看板與廚房 5 格籃子
+        // ==========================================
+        function updateScoreboards() {
+            document.getElementById('p1-budget').textContent = state.p1.budget.toFixed(1);
+            document.getElementById('p2-budget').textContent = state.p2.budget.toFixed(1);
+            document.getElementById('p1-count').textContent = state.p1.items.length;
+            document.getElementById('p2-count').textContent = state.p2.items.length;
+
+            renderKitchenSlots('p1-kitchen-slots', state.p1.items, 'bg-white border-totoro-mid text-totoro-dark');
+            renderKitchenSlots('p2-kitchen-slots', state.p2.items, 'bg-white border-baozi-mid text-baozi-dark');
+        }
+
+        function renderKitchenSlots(containerId, items, filledStyle) {
+            const box = document.getElementById(containerId);
+            box.innerHTML = '';
+            for (let i = 0; i < state.targetCount; i++) {
+                const slot = document.createElement('div');
+                if (items[i]) {
+                    slot.className = `rounded-xl border-2 ${filledStyle} py-1.5 px-0.5 flex flex-col items-center justify-center shadow-2xs animate-fly-in`;
+                    slot.innerHTML = `
+                        <span class="text-base sm:text-lg leading-none">${items[i].emoji}</span>
+                        <span class="text-[9px] font-black truncate w-full text-center mt-0.5">${items[i].name.slice(0, 3)}</span>
+                    `;
+                    slot.title = items[i].name;
+                } else {
+                    slot.className = 'rounded-xl border-2 border-dashed border-stone-300/80 bg-white/50 py-2.5 flex items-center justify-center text-[10px] font-bold text-stone-400';
+                    slot.textContent = '空';
+                }
+                box.appendChild(slot);
+            }
+        }
+
+        // ==========================================
+        // 6. 載入新食材與啟動對應模式介面
+        // ==========================================
+        function loadNextIngredient() {
+            // 檢查結束條件
+            if ((state.p1.items.length >= state.targetCount && state.p2.items.length >= state.targetCount) || state.deck.length === 0) {
+                showFinalAwardStage();
+                return;
+            }
+
+            // 若其中一方已滿 5 樣，另一方自動免費獲得剩餘所需食材
+            if (state.p1.items.length >= state.targetCount) {
+                autoCompletePlayer(state.p2);
+                return;
+            }
+            if (state.p2.items.length >= state.targetCount) {
+                autoCompletePlayer(state.p1);
+                return;
+            }
+
+            state.currentIng = state.deck.pop();
+            document.getElementById('round-counter').textContent = state.round;
+
+            // 更新中央食材卡外觀
+            const cardBox = document.getElementById('auction-card-box');
+            const rarityTag = document.getElementById('ing-rarity-tag');
+            cardBox.className = 'paper-card rounded-3xl p-4 sm:p-5 relative overflow-hidden transition-all animate-pop-in ';
+
+            if (state.currentIng.rarity === 'legendary') {
+                cardBox.classList.add('ing-legendary');
+                rarityTag.className = 'px-2.5 py-0.5 rounded-full bg-amber-400 text-amber-950 text-[11px] font-black';
+                rarityTag.textContent = '✨ 傳說神級食材';
+            } else if (state.currentIng.rarity === 'cursed') {
+                cardBox.classList.add('ing-cursed');
+                rarityTag.className = 'px-2.5 py-0.5 rounded-full bg-purple-600 text-white text-[11px] font-black';
+                rarityTag.textContent = '☠️ 暗黑地雷警告';
+            } else {
+                rarityTag.className = 'px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-600 text-[11px] font-black';
+                rarityTag.textContent = '⭐ 經典配料';
+            }
+
+            document.getElementById('ing-emoji').textContent = state.currentIng.emoji;
+            document.getElementById('ing-name').textContent = state.currentIng.name;
+            document.getElementById('ing-desc').textContent = state.currentIng.desc;
+
+            // 星等顯示
+            const fullStars = '⭐'.repeat(state.currentIng.stars);
+            const emptyStars = '☆'.repeat(5 - state.currentIng.stars);
+            document.getElementById('ing-stars').textContent = fullStars + emptyStars;
+
+            setupCurrentRoundModeUI();
+        }
+
+        function autoCompletePlayer(player) {
+            const need = state.targetCount - player.items.length;
+            const names = [];
+            for (let i = 0; i < need && state.deck.length > 0; i++) {
+                const ing = state.deck.pop();
+                player.items.push(ing);
+                names.push(`${ing.emoji}${ing.name}`);
+            }
+            updateScoreboards();
+            showToast(`🎉 對手已滿盤！${player.name} 免費補齊：${names.join('、')}`);
+            setTimeout(() => showFinalAwardStage(), 1600);
+        }
+
+        function setupCurrentRoundModeUI() {
+            document.getElementById('panel-blind').classList.add('hidden');
+            document.getElementById('panel-fast').classList.add('hidden');
+            document.getElementById('panel-live').classList.add('hidden');
+
+            document.getElementById('p1-bid-status').textContent = '思考出價中...';
+            document.getElementById('p2-bid-status').textContent = '思考出價中...';
+
+            if (state.mode === 'blind') initBlindMode();
+            else if (state.mode === 'fast') initFastMode();
+            else if (state.mode === 'live') initLiveMode();
+        }
+
+        // ==========================================
+        // 模式 A：經典盲標 (Blind Auction)
+        // ==========================================
+        function initBlindMode() {
+            document.getElementById('panel-blind').classList.remove('hidden');
+            document.getElementById('blind-handoff-box').classList.add('hidden');
+            document.getElementById('blind-controls-box').classList.remove('hidden');
+
+            state.p1LockedBid = null;
+            state.p2LockedBid = null;
+            state.blindStep = 1;
+            // 單數輪龍貓先出價，雙數輪包子先出價
+            state.blindFirstPlayer = (state.round % 2 === 1) ? 1 : 2;
+
+            configureBlindSliderForPlayer(state.blindFirstPlayer);
+        }
+
+        function configureBlindSliderForPlayer(playerNum) {
+            const isP1 = playerNum === 1;
+            const player = isP1 ? state.p1 : state.p2;
+            state.blindSliderVal = 0;
+
+            const label = document.getElementById('blind-bidder-label');
+            label.textContent = `${player.emoji} 輪到「${player.name}」秘密出價`;
+            label.className = `font-black text-sm flex items-center gap-1.5 ${isP1 ? 'text-totoro-dark' : 'text-baozi-dark'}`;
+
+            document.getElementById('blind-max-display').textContent = player.budget.toFixed(1);
+
+            const slider = document.getElementById('blind-slider');
+            slider.max = player.budget;
+            slider.value = 0;
+            slider.className = isP1 ? 'flex-1' : 'flex-1 slider-baozi';
+
+            document.getElementById('blind-bid-val').textContent = '0.0';
+
+            const lockBtn = document.getElementById('blind-lock-btn');
+            lockBtn.className = `w-full py-3.5 rounded-2xl text-white font-black text-base tracking-wide btn-cute ${isP1 ? 'bg-totoro' : 'bg-baozi'}`;
+        }
+
+        function onBlindSliderChange(val) {
+            state.blindSliderVal = parseFloat(val);
+            document.getElementById('blind-bid-val').textContent = state.blindSliderVal.toFixed(1);
+        }
+
+        function adjustBlindBid(delta) {
+            SFX.tap();
+            const currentPlayerNum = state.blindStep === 1 ? state.blindFirstPlayer : (state.blindFirstPlayer === 1 ? 2 : 1);
+            const maxBudget = currentPlayerNum === 1 ? state.p1.budget : state.p2.budget;
+            let next = Math.round((state.blindSliderVal + delta) * 2) / 2;
+            next = Math.max(0, Math.min(maxBudget, next));
+            state.blindSliderVal = next;
+            document.getElementById('blind-slider').value = next;
+            document.getElementById('blind-bid-val').textContent = next.toFixed(1);
+        }
+
+        function setBlindBidExact(val) {
+            SFX.tap();
+            state.blindSliderVal = val;
+            document.getElementById('blind-slider').value = val;
+            document.getElementById('blind-bid-val').textContent = val.toFixed(1);
+        }
+
+        function setBlindBidAllIn() {
+            SFX.tap();
+            const currentPlayerNum = state.blindStep === 1 ? state.blindFirstPlayer : (state.blindFirstPlayer === 1 ? 2 : 1);
+            const maxBudget = currentPlayerNum === 1 ? state.p1.budget : state.p2.budget;
+            setBlindBidExact(maxBudget);
+        }
+
+        function lockBlindBid() {
+            SFX.lock();
+            const secondPlayerNum = state.blindFirstPlayer === 1 ? 2 : 1;
+
+            if (state.blindStep === 1) {
+                // 第一位鎖定完成
+                if (state.blindFirstPlayer === 1) {
+                    state.p1LockedBid = state.blindSliderVal;
+                    document.getElementById('p1-bid-status').textContent = '當前出價：$?? (已鎖定)';
+                } else {
+                    state.p2LockedBid = state.blindSliderVal;
+                    document.getElementById('p2-bid-status').textContent = '當前出價：$?? (已鎖定)';
+                }
+
+                // 顯示防偷看交接遮罩
+                const firstP = state.blindFirstPlayer === 1 ? state.p1 : state.p2;
+                const secondP = secondPlayerNum === 1 ? state.p1 : state.p2;
+
+                document.getElementById('blind-controls-box').classList.add('hidden');
+                const handoff = document.getElementById('blind-handoff-box');
+                handoff.classList.remove('hidden');
+
+                document.getElementById('handoff-avatar').textContent = secondP.emoji;
+                const targetSpan = document.getElementById('handoff-target-name');
+                targetSpan.textContent = secondP.name;
+                targetSpan.className = secondPlayerNum === 1 ? 'text-totoro-dark underline' : 'text-baozi-dark underline';
+                document.getElementById('handoff-subtext').textContent = `${firstP.name} 已經秘密鎖定出價囉，嚴禁偷看螢幕！`;
+
+                const revBtn = document.getElementById('handoff-reveal-btn');
+                revBtn.textContent = `我是 ${secondP.name}，點我秘密出價 👀`;
+                revBtn.className = `px-6 py-3 rounded-2xl text-white font-black text-sm btn-cute ${secondPlayerNum === 1 ? 'bg-totoro' : 'bg-baozi'}`;
+            } else {
+                // 第二位鎖定完成 -> 同時開牌！
+                if (secondPlayerNum === 1) {
+                    state.p1LockedBid = state.blindSliderVal;
+                    document.getElementById('p1-bid-status').textContent = '當前出價：$?? (已鎖定)';
+                } else {
+                    state.p2LockedBid = state.blindSliderVal;
+                    document.getElementById('p2-bid-status').textContent = '當前出價：$?? (已鎖定)';
+                }
+                openRevealModal(state.p1LockedBid, state.p2LockedBid);
+            }
+        }
+
+        function revealSecondBidder() {
+            SFX.tap();
+            state.blindStep = 2;
+            const secondPlayerNum = state.blindFirstPlayer === 1 ? 2 : 1;
+            document.getElementById('blind-handoff-box').classList.add('hidden');
+            document.getElementById('blind-controls-box').classList.remove('hidden');
+            configureBlindSliderForPlayer(secondPlayerNum);
+        }
+
+        // ==========================================
+        // 模式 B：快速盲標 (Fast Simultaneous Blind)
+        // ==========================================
+        function initFastMode() {
+            document.getElementById('panel-fast').classList.remove('hidden');
+            state.fastP1Bid = null;
+            state.fastP2Bid = null;
+
+            buildFastChoiceButtons(1, state.p1.budget, 'fast-p1-choices', 'fast-p1-done', 'bg-white border-totoro text-totoro-dark');
+            buildFastChoiceButtons(2, state.p2.budget, 'fast-p2-choices', 'fast-p2-done', 'bg-white border-baozi text-baozi-dark');
+        }
+
+        function buildFastChoiceButtons(playerNum, budget, choicesId, doneId, btnClass) {
+            const choicesEl = document.getElementById(choicesId);
+            const doneEl = document.getElementById(doneId);
+            choicesEl.classList.remove('hidden');
+            doneEl.classList.add('hidden');
+            choicesEl.innerHTML = '';
+
+            // 生成 4 個隱藏快捷檔位：$0, $2.5, $5.0, All-In
+            const options = [
+                { label: '$0.0 (放棄)', val: 0 },
+                { label: '$2.5 (試探)', val: Math.min(2.5, budget) },
+                { label: '$5.0 (重金)', val: Math.min(5.0, budget) },
+                { label: `All-In ($${budget.toFixed(1)})`, val: budget }
+            ];
+
+            options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `py-2.5 px-1.5 rounded-xl border-2 font-display font-black text-xs btn-cute ${btnClass}`;
+                btn.textContent = opt.label;
+                btn.onclick = () => {
+                    SFX.lock();
+                    choicesEl.classList.add('hidden');
+                    doneEl.classList.remove('hidden');
+
+                    if (playerNum === 1) {
+                        state.fastP1Bid = opt.val;
+                        document.getElementById('p1-bid-status').textContent = '當前出價：$?? (已鎖定)';
+                    } else {
+                        state.fastP2Bid = opt.val;
+                        document.getElementById('p2-bid-status').textContent = '當前出價：$?? (已鎖定)';
+                    }
+
+                    // 雙方都點選完成後直接開牌
+                    if (state.fastP1Bid !== null && state.fastP2Bid !== null) {
+                        setTimeout(() => openRevealModal(state.fastP1Bid, state.fastP2Bid), 300);
+                    }
+                };
+                choicesEl.appendChild(btn);
+            });
+        }
+
+        // ==========================================
+        // 模式 C：加價競標 (Live English Auction)
+        // ==========================================
+        function initLiveMode() {
+            document.getElementById('panel-live').classList.remove('hidden');
+            state.livePrice = 0;
+            state.liveLeader = null;
+            state.liveTurn = (state.round % 2 === 1) ? 1 : 2;
+            updateLiveAuctionUI();
+        }
+
+        function updateLiveAuctionUI() {
+            document.getElementById('live-current-price').textContent = state.livePrice.toFixed(1);
+            const leaderLabel = document.getElementById('live-leader-label');
+
+            if (!state.liveLeader) {
+                leaderLabel.textContent = '尚無人喊價 (底價 $0.0)';
+            } else {
+                const leaderP = state.liveLeader === 1 ? state.p1 : state.p2;
+                leaderLabel.textContent = `目前由 ${leaderP.emoji} ${leaderP.name} 領先！`;
+            }
+
+            const turnP = state.liveTurn === 1 ? state.p1 : state.p2;
+            const isP1 = state.liveTurn === 1;
+            const pill = document.getElementById('live-turn-pill');
+            pill.textContent = `輪到 ${turnP.emoji} ${turnP.name} 喊價 (可用 $${turnP.budget.toFixed(1)})`;
+            pill.className = `inline-block px-4 py-1 rounded-full text-xs font-black ${isP1 ? 'bg-totoro-light text-totoro-dark' : 'bg-baozi-light text-baozi-dark'}`;
+
+            document.getElementById('live-btn-half').disabled = (state.livePrice + 0.5 > turnP.budget);
+            document.getElementById('live-btn-one').disabled = (state.livePrice + 1.0 > turnP.budget);
+            document.getElementById('live-btn-allin').disabled = (turnP.budget <= state.livePrice);
+        }
+
+        function liveAddBid(inc) {
+            const turnP = state.liveTurn === 1 ? state.p1 : state.p2;
+            const nextPrice = Math.round((state.livePrice + inc) * 2) / 2;
+            if (nextPrice > turnP.budget) return;
+
+            SFX.lock();
+            state.livePrice = nextPrice;
+            state.liveLeader = state.liveTurn;
+
+            if (state.liveTurn === 1) {
+                document.getElementById('p1-bid-status').textContent = `喊價：$${nextPrice.toFixed(1)}`;
+            } else {
+                document.getElementById('p2-bid-status').textContent = `喊價：$${nextPrice.toFixed(1)}`;
+            }
+
+            state.liveTurn = state.liveTurn === 1 ? 2 : 1;
+            updateLiveAuctionUI();
+        }
+
+        function liveAllIn() {
+            const turnP = state.liveTurn === 1 ? state.p1 : state.p2;
+            if (turnP.budget <= state.livePrice) return;
+            SFX.lock();
+            state.livePrice = turnP.budget;
+            state.liveLeader = state.liveTurn;
+
+            if (state.liveTurn === 1) {
+                document.getElementById('p1-bid-status').textContent = `All-In：$${state.livePrice.toFixed(1)}`;
+            } else {
+                document.getElementById('p2-bid-status').textContent = `All-In：$${state.livePrice.toFixed(1)}`;
+            }
+
+            state.liveTurn = state.liveTurn === 1 ? 2 : 1;
+            updateLiveAuctionUI();
+        }
+
+        function livePass() {
+            SFX.tap();
+            if (state.liveLeader === null) {
+                // 第一位直接 Pass，另一位以 $0.0 免費撿走
+                const winner = state.liveTurn === 1 ? 2 : 1;
+                if (winner === 1) openRevealModal(0, -1);
+                else openRevealModal(-1, 0);
+            } else {
+                if (state.liveLeader === 1) openRevealModal(state.livePrice, -1);
+                else openRevealModal(-1, state.livePrice);
+            }
+        }
+
+        // ==========================================
+        // 7. 單輪開牌結算與平手處理
+        // ==========================================
+        function openRevealModal(p1Bid, p2Bid) {
+            document.getElementById('rev-p1-bid').textContent = p1Bid < 0 ? '放棄' : p1Bid.toFixed(1);
+            document.getElementById('rev-p2-bid').textContent = p2Bid < 0 ? '放棄' : p2Bid.toFixed(1);
+
+            const iconEl = document.getElementById('rev-winner-icon');
+            const titleEl = document.getElementById('rev-winner-title');
+            const descEl = document.getElementById('rev-winner-desc');
+            const nextBtn = document.getElementById('rev-next-btn');
+
+            if (p1Bid === p2Bid) {
+                // 平手流標：不扣款，作廢此食材進入下一輪
+                SFX.cursed();
+                iconEl.textContent = '🤝';
+                titleEl.textContent = '出價相同！平手流標！';
+                descEl.textContent = `兩人都出價 $${p1Bid.toFixed(1)}，默契十足！不扣預算直接換下一樣食材。`;
+                nextBtn.textContent = '抽下一樣食材 🔄';
+            } else {
+                const p1Wins = p1Bid > p2Bid;
+                const winner = p1Wins ? state.p1 : state.p2;
+                const price = Math.max(0, p1Wins ? p1Bid : p2Bid);
+
+                winner.budget = Math.round((winner.budget - price) * 2) / 2;
+                winner.items.push(state.currentIng);
+
+                if (state.currentIng.rarity === 'cursed') {
+                    SFX.cursed();
+                    iconEl.textContent = '😱';
+                } else {
+                    SFX.win();
+                    iconEl.textContent = winner.emoji;
+                }
+
+                titleEl.textContent = `${winner.name} 搶標成功！`;
+                descEl.textContent = `花費 $${price.toFixed(1)} 獲得「${state.currentIng.emoji} ${state.currentIng.name}」`;
+                nextBtn.textContent = '飛入廚房，下一輪 ➡️';
+
+                updateScoreboards();
+            }
+
+            document.getElementById('reveal-modal').classList.remove('hidden');
+        }
+
+        function proceedNextRound() {
+            SFX.tap();
+            document.getElementById('reveal-modal').classList.add('hidden');
+            state.round += 1;
+            loadNextIngredient();
+        }
+
+        // ==========================================
+        // 8. 最終料理評分與隱藏食譜連擊結算
+        // ==========================================
+        function evaluatePlayerDish(player) {
+            const theme = THEMES[state.themeId];
+            let baseScore = 0;
+            player.items.forEach(item => { baseScore += item.score; });
+
+            const ids = player.items.map(i => i.id);
+            const activeCombos = [];
+            let comboScore = 0;
+
+            theme.combos.forEach(c => {
+                if (c.ids.every(req => ids.includes(req))) {
+                    activeCombos.push(c);
+                    comboScore += c.bonus;
+                }
+            });
+
+            // 剩餘零用錢加分：每剩 $1.0 加 0.5 分（取整數）
+            const moneyBonus = Math.floor(player.budget * 0.5);
+
+            return {
+                baseScore,
+                comboScore,
+                moneyBonus,
+                total: baseScore + comboScore + moneyBonus,
+                activeCombos
+            };
+        }
+
+        function showFinalAwardStage() {
+            SFX.win();
+            document.getElementById('game-stage').classList.add('hidden');
+            document.getElementById('result-stage').classList.remove('hidden');
+
+            const p1Eval = evaluatePlayerDish(state.p1);
+            const p2Eval = evaluatePlayerDish(state.p2);
+
+            renderResultPlate('p1', state.p1, p1Eval);
+            renderResultPlate('p2', state.p2, p2Eval);
+
+            const crown = document.getElementById('result-crown');
+            const headline = document.getElementById('result-headline');
+            const comment = document.getElementById('result-comment');
+
+            if (p1Eval.total > p2Eval.total) {
+                crown.textContent = '🍃👑';
+                headline.textContent = `龍貓 榮獲米其林廚神！`;
+                comment.textContent = buildJudgeCommentary('龍貓', p1Eval, '包子', p2Eval);
+            } else if (p2Eval.total > p1Eval.total) {
+                crown.textContent = '🥟👑';
+                headline.textContent = `包子 榮獲米其林廚神！`;
+                comment.textContent = buildJudgeCommentary('包子', p2Eval, '龍貓', p1Eval);
+            } else {
+                crown.textContent = '🤝✨';
+                headline.textContent = `世紀大平手！雙廚神誕生！`;
+                comment.textContent = `「太神啦！龍貓與包子竟然拿到完全相同的 ${p1Eval.total} 分，天生一對的最佳拍檔！」`;
+            }
+        }
+
+        function renderResultPlate(prefix, player, evalData) {
+            const theme = THEMES[state.themeId];
+            document.getElementById(`res-${prefix}-title`).textContent = `${player.name}的${theme.label}`;
+            document.getElementById(`res-${prefix}-money`).textContent = player.budget.toFixed(1);
+            document.getElementById(`res-${prefix}-score`).textContent = evalData.total;
+
+            const list = document.getElementById(`res-${prefix}-list`);
+            list.innerHTML = '';
+            player.items.forEach(item => {
+                const li = document.createElement('li');
+                const sign = item.score >= 0 ? `+${item.score}` : `${item.score}`;
+                const color = item.score >= 20 ? 'text-amber-600' : (item.score < 0 ? 'text-purple-600' : 'text-stone-600');
+                li.className = 'flex items-center justify-between text-xs bg-cream-dark/60 px-2.5 py-1.5 rounded-xl';
+                li.innerHTML = `
+                    <span class="font-bold text-stone-700">${item.emoji} ${item.name}</span>
+                    <span class="font-display font-black ${color}">${sign}分</span>
+                `;
+                list.appendChild(li);
+            });
+
+            if (evalData.moneyBonus > 0) {
+                const mLi = document.createElement('li');
+                mLi.className = 'flex items-center justify-between text-[11px] bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-xl font-bold';
+                mLi.innerHTML = `<span>💰 剩餘零用錢加分</span><span>+${evalData.moneyBonus}分</span>`;
+                list.appendChild(mLi);
+            }
+
+            const comboBox = document.getElementById(`res-${prefix}-combos`);
+            comboBox.innerHTML = '';
+            if (evalData.activeCombos.length === 0) {
+                comboBox.innerHTML = `<div class="text-[11px] text-stone-400 text-center">未觸發隱藏食譜連擊</div>`;
+            } else {
+                evalData.activeCombos.forEach(c => {
+                    const div = document.createElement('div');
+                    const isPos = c.bonus >= 0;
+                    div.className = `text-[11px] font-black px-2.5 py-1.5 rounded-xl flex items-center justify-between ${isPos ? 'bg-amber-100 text-amber-900' : 'bg-purple-100 text-purple-900'}`;
+                    div.innerHTML = `<span>${c.name}</span><span>${isPos ? '+' : ''}${c.bonus}分</span>`;
+                    comboBox.appendChild(div);
+                });
+            }
+        }
+
+        function buildJudgeCommentary(winName, winEval, loseName, loseEval) {
+            const diff = winEval.total - loseEval.total;
+            if (diff >= 25) {
+                return `「壓倒性的美味差距！${winName} 精準搶下神級配料，至於 ${loseName} 端出來的暗黑料理⋯⋯評審團決定先喝口水壓壓驚！」`;
+            } else if (diff <= 5) {
+                return `「僅差 ${diff} 分的驚險對決！${winName} 憑藉神乎其技的出價心理戰險勝 ${loseName}！」`;
+            } else {
+                return `「${winName} 的料理層次分明、香氣四溢，完美征服了評審團的味蕾！」`;
+            }
+        }
+
+        // ==========================================
+        // 9. 複製戰績與重置控制
+        // ==========================================
+        function copyShareResult() {
+            SFX.tap();
+            const p1Eval = evaluatePlayerDish(state.p1);
+            const p2Eval = evaluatePlayerDish(state.p2);
+            const theme = THEMES[state.themeId];
+            const winner = p1Eval.total > p2Eval.total ? '龍貓 🍃' : (p2Eval.total > p1Eval.total ? '包子 🥟' : '平手 🤝');
+
+            const text = `🏆【龍貓 vs 包子 · $20 美食競標對決】\n` +
+                         `🍳 料理主題：${theme.icon} ${theme.fullName}\n` +
+                         `🍃 龍貓：${p1Eval.total}分 (${state.p1.items.map(i => i.emoji).join('')})\n` +
+                         `🥟 包子：${p2Eval.total}分 (${state.p2.items.map(i => i.emoji).join('')})\n` +
+                         `👑 本局廚神：${winner}`;
+
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('📋 戰績已複製！快傳給對方炫耀吧！');
+            } catch (e) {
+                showToast('請直接截圖分享戰績！');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function confirmResetGame() {
+            SFX.tap();
+            document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            SFX.tap();
+            document.getElementById('confirm-modal').classList.add('hidden');
+        }
+
+        function executeResetGame() {
+            SFX.tap();
+            document.getElementById('confirm-modal').classList.add('hidden');
+            document.getElementById('reveal-modal').classList.add('hidden');
+            startNewMatch();
+            showToast('🔄 已開啟全新一局！');
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            document.getElementById('toast-text').textContent = msg;
+            el.classList.remove('opacity-0', '-translate-y-2');
+            el.classList.add('opacity-100', 'translate-y-0');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                el.classList.add('opacity-0', '-translate-y-2');
+                el.classList.remove('opacity-100', 'translate-y-0');
+            }, 2400);
+        }
+
+        // 網頁載入完成啟動
+        window.onload = function () {
+            renderThemeBar();
+            startNewMatch();
+        };
+    </script>
+</body>
+</html>
